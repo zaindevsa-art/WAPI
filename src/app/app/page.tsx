@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { CheckCircle2, Circle } from "lucide-react";
 import { formatMoney } from "@/components/crm/format";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +13,7 @@ export const metadata: Metadata = { title: "Dashboard" };
 export default async function DashboardPage() {
   const session = await requireOrg();
   const t = await getTranslations("dashboard");
+  const locale = await getLocale();
   const tdb = orgDb(session.org.id);
   const weekAgo = daysAgo(7);
   const [members, pendingInvites, numbers, contacts, newContacts, openChats, openDeals, tasksDue, deals, campaigns] = await Promise.all([
@@ -33,7 +34,7 @@ export default async function DashboardPage() {
     { label: t("openChats"), value: openChats.toLocaleString("en"), href: "/app/inbox" },
     {
       label: t("openDeals"),
-      value: formatMoney(openDeals._sum.value?.toNumber() ?? 0, session.org.currency, "en"),
+      value: formatMoney(openDeals._sum.value?.toNumber() ?? 0, session.org.currency, locale === "ar" ? "ar-SA-u-nu-latn" : locale),
       hint: t("dealCount", { count: openDeals._count._all }),
       href: "/app/deals",
     },

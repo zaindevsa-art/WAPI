@@ -5,6 +5,8 @@ import { env } from "@/lib/env";
 import { sendTemplateEmail } from "@/lib/email-templates";
 import type { OrgRole } from "@/generated/prisma/client";
 
+export const DEFAULT_WORKSPACE_CURRENCY = "SAR";
+
 export const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export function slugify(name: string): string {
@@ -19,7 +21,7 @@ export function slugify(name: string): string {
 
 export async function createOrganization(userId: string, name: string) {
   return db.organization.create({
-    data: { name, slug: slugify(name), memberships: { create: { userId, role: "OWNER" } } },
+    data: { name, slug: slugify(name), currency: DEFAULT_WORKSPACE_CURRENCY, memberships: { create: { userId, role: "OWNER" } } },
   });
 }
 

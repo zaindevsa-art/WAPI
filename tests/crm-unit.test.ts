@@ -2,12 +2,23 @@ import { describe, expect, it } from "vitest";
 import { csvCell, csvLine, parseCsv, splitTags } from "@/lib/crm/csv";
 import { coerceFieldValue, fieldKeyFromLabel, FieldValueError, mergeFieldValues, type FieldDef } from "@/lib/crm/fields";
 import { guessMapping } from "@/lib/crm/imports";
-import { positionBetween } from "@/lib/crm/pipelines";
+import { CURRENCIES, positionBetween } from "@/lib/crm/pipelines";
+import { DEFAULT_WORKSPACE_CURRENCY } from "@/lib/orgs";
+import { formatMoney } from "@/components/crm/format";
 import { compileSegment, SegmentError } from "@/lib/crm/segments";
 import { jsonPath } from "@/lib/db-dialect";
 import { endOfDayIn } from "@/lib/time";
 
 const def = (type: FieldDef["type"], options: string[] = []): FieldDef => ({ key: "f", label: "Field", type, options });
+
+describe("workspace currency", () => {
+  it("defaults to Saudi riyals and displays them in both languages", () => {
+    expect(DEFAULT_WORKSPACE_CURRENCY).toBe("SAR");
+    expect(CURRENCIES).toContain(DEFAULT_WORKSPACE_CURRENCY);
+    expect(formatMoney(476000, "SAR", "en")).toMatch(/SAR\s+476,000/);
+    expect(formatMoney(476000, "SAR", "ar-SA-u-nu-latn")).toContain("ر.س");
+  });
+});
 
 describe("custom field values", () => {
   it("coerces each type", () => {

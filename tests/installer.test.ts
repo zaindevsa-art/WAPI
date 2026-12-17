@@ -42,6 +42,8 @@ describe("demo data", () => {
   it("creates a complete demo workspace once", async () => {
     orgId = await seedDemo(userId, { currency: "INR" });
     expect(orgId).toBeTruthy();
+    expect((await db.organization.findUniqueOrThrow({ where: { id: orgId! } })).currency).toBe("SAR");
+    expect(await db.deal.count({ where: { orgId: orgId!, currency: "SAR" } })).toBe(10);
     const count = async (model: "contact" | "conversation" | "message" | "deal" | "task" | "campaignRecipient" | "flow" | "knowledgeArticle") =>
       (db[model] as unknown as { count: (a: unknown) => Promise<number> }).count({ where: { orgId } });
     expect([await count("contact"), await count("conversation"), await count("deal"), await count("task"), await count("campaignRecipient"), await count("flow"), await count("knowledgeArticle")]).toEqual([40, 8, 10, 5, 28, 1, 3]);

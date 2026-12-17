@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Field, FormMessage } from "@/components/forms";
@@ -22,6 +22,8 @@ export function OrganizationForm({
   canEdit: boolean;
 }) {
   const t = useTranslations("settings");
+  const locale = useLocale();
+  const currencyNames = new Intl.DisplayNames([locale], { type: "currency" });
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -75,7 +77,7 @@ export function OrganizationForm({
             >
               {currencies.map((c) => (
                 <option key={c} value={c}>
-                  {c}
+                  {c} — {currencyNames.of(c)}
                 </option>
               ))}
             </select>

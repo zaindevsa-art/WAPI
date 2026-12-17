@@ -4,7 +4,7 @@ import { hashPassword } from "@/lib/auth/password";
 import { ALL_FEATURES, UNLIMITED, type PlanFeatures, type PlanLimits } from "@/lib/billing/plans";
 import { DEFAULT_STAGES } from "@/lib/crm/pipelines";
 import { STARTERS } from "@/lib/flows/starters";
-import { slugify } from "@/lib/orgs";
+import { DEFAULT_WORKSPACE_CURRENCY, slugify } from "@/lib/orgs";
 
 /**
  * Sample data so a fresh install has something to look at: a "Demo Store" workspace owned by
@@ -18,7 +18,7 @@ const LAST = ["Sharma", "Patel", "Iyer", "Reddy", "Singh", "Gupta", "Nair", "Meh
 const CITIES = ["Mumbai", "Delhi", "Bengaluru", "Pune", "Hyderabad", "Chennai", "Ahmedabad", "Jaipur", "Kolkata", "Lucknow"];
 
 const CHATS: { from: string[]; to: string[]; status: "OPEN" | "PENDING" | "CLOSED"; unread: number }[] = [
-  { from: ["Hi! Is the blue kurta in the new collection available in size L?", "Also do you deliver to Pune?"], to: ["Hi! Yes, size L is in stock 😊", "We deliver across Pune in 1-2 days, free above ₹999."], status: "OPEN", unread: 1 },
+  { from: ["Hi! Is the blue kurta in the new collection available in size L?", "Also do you deliver to Pune?"], to: ["Hi! Yes, size L is in stock 😊", "We deliver across Pune in 1-2 days, free above SAR 999."], status: "OPEN", unread: 1 },
   { from: ["My order #4821 hasn't arrived yet"], to: ["Sorry about that! Let me check with the courier and get back to you in a few minutes."], status: "OPEN", unread: 0 },
   { from: ["Do you have a wholesale price list?", "We run 3 stores in Jaipur"], to: [], status: "OPEN", unread: 2 },
   { from: ["Thanks, received the parcel. Quality is great!"], to: ["So glad you liked it! Would you mind leaving us a review? 🙏"], status: "CLOSED", unread: 0 },
@@ -56,7 +56,7 @@ export async function seedDemo(ownerId: string, opts: { currency?: string; teamm
   const now = Date.now();
 
   const org = await db.organization.create({
-    data: { name: "Demo Store", slug: slugify("demo-store"), timezone: "Asia/Kolkata", currency: "INR", memberships: { create: { userId: ownerId, role: "OWNER" } } },
+    data: { name: "Demo Store", slug: slugify("demo-store"), timezone: "Asia/Kolkata", currency: DEFAULT_WORKSPACE_CURRENCY, memberships: { create: { userId: ownerId, role: "OWNER" } } },
   });
   const orgId = org.id;
 
@@ -144,7 +144,7 @@ export async function seedDemo(ownerId: string, opts: { currency?: string; teamm
   await db.cannedResponse.createMany({
     data: [
       { orgId, shortcut: "hi", title: "Greeting", body: "Hi {{first_name|there}}! Thanks for writing to Demo Store. How can we help?" },
-      { orgId, shortcut: "delivery", title: "Delivery times", body: "We deliver in 1-2 days in metro cities and 3-5 days elsewhere. Delivery is free above ₹999." },
+      { orgId, shortcut: "delivery", title: "Delivery times", body: "We deliver in 1-2 days in metro cities and 3-5 days elsewhere. Delivery is free above SAR 999." },
       { orgId, shortcut: "returns", title: "Returns", body: "Returns and exchanges are free within 7 days of delivery. Just send us your order number." },
       { orgId, shortcut: "thanks", title: "Thank you", body: "Thank you for shopping with us! 🙏" },
     ],
@@ -164,7 +164,7 @@ export async function seedDemo(ownerId: string, opts: { currency?: string; teamm
         ownerId: pick(team, i),
         title,
         value: [45000, 120000, 32000, 85000, 60000, 240000, 18000, 95000, 27000, 54000][i]!,
-        currency: "INR",
+        currency: DEFAULT_WORKSPACE_CURRENCY,
         status: stage.kind,
         position: i,
         closedAt: stage.kind === "OPEN" ? null : ago(now, 60 * 24 * i),
@@ -205,7 +205,7 @@ export async function seedDemo(ownerId: string, opts: { currency?: string; teamm
   await db.aiConfig.create({ data: { orgId, instructions: "You are the assistant of Demo Store, a clothing shop in Pune. Be short and friendly. Reply in the customer's language." } });
   await db.knowledgeArticle.createMany({
     data: [
-      { orgId, title: "Delivery", content: "We deliver across India. Metro cities: 1-2 days. Other cities: 3-5 days. Delivery is free on orders above ₹999, otherwise ₹79." },
+      { orgId, title: "Delivery", content: "We deliver across India. Metro cities: 1-2 days. Other cities: 3-5 days. Delivery is free on orders above SAR 999, otherwise SAR 79." },
       { orgId, title: "Returns and exchanges", content: "Returns and exchanges are free within 7 days of delivery if the product is unused and has its tags. Refunds reach the original payment method in 5-7 working days." },
       { orgId, title: "Store timings", content: "Our Pune store (FC Road) is open 10am to 9pm Monday to Saturday and 11am to 7pm on Sunday." },
     ],
