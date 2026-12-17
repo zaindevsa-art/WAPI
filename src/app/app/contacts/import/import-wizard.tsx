@@ -127,7 +127,7 @@ export function ImportWizard({ fields, recent: initialRecent }: { fields: FieldD
     <div className="grid max-w-4xl gap-6">
       <div className="flex items-center gap-3">
         <Link href="/app/contacts" className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={t("back")}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:rotate-180" />
         </Link>
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
@@ -191,7 +191,7 @@ export function ImportWizard({ fields, recent: initialRecent }: { fields: FieldD
             </CardHeader>
             <CardContent className="relative overflow-x-auto">
               <table className="w-full min-w-[32rem] text-sm">
-                <thead className="border-b text-left text-xs text-muted-foreground">
+                <thead className="border-b text-start text-xs text-muted-foreground">
                   <tr>
                     <th className="py-2 pe-3 font-medium">{t("column")}</th>
                     <th className="py-2 pe-3 font-medium">{t("sample")}</th>

@@ -120,7 +120,7 @@ export function Composer({
       {suggestions.length > 0 && (
         <div className="mb-2 overflow-hidden rounded-lg border bg-popover shadow-sm">
           {suggestions.map((c) => (
-            <button key={c.id} type="button" className="block w-full px-3 py-2 text-left text-sm hover:bg-muted" onClick={() => setText(c.body)}>
+            <button key={c.id} type="button" className="block w-full px-3 py-2 text-start text-sm hover:bg-muted" onClick={() => setText(c.body)}>
               <code className="text-xs text-primary">/{c.shortcut}</code> <span className="font-medium">{c.title}</span>
               <span className="block truncate text-xs text-muted-foreground">{c.body}</span>
             </button>
@@ -147,6 +147,7 @@ export function Composer({
         {/* field-sizing-content textareas don't grow as flex items; the wrapper takes the width */}
         <div className="min-w-0 flex-1">
           <Textarea
+            dir="auto"
             value={text}
             onChange={(e) => {
               setText(e.target.value);

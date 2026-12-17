@@ -310,7 +310,7 @@ export function ContactsView({
             <>
               {/* Table on wide screens */}
               <table className="hidden w-full text-sm md:table">
-                <thead className="border-b text-left text-xs text-muted-foreground">
+                <thead className="border-b text-start text-xs text-muted-foreground">
                   <tr>
                     <th className="w-10 py-2.5 ps-4">
                       <Checkbox

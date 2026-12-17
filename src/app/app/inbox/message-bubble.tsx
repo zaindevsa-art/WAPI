@@ -77,7 +77,7 @@ export function MessageBubble({ m, quoted, onReply }: { m: MessageItem; quoted?:
       >
         {quoted && (
           <div className="mb-1.5 rounded-md border-s-2 border-primary bg-background/70 px-2 py-1 text-xs text-muted-foreground">
-            <span className="line-clamp-2">{quoted.body ?? t("attachment")}</span>
+            <span dir="auto" className="line-clamp-2">{quoted.body ?? t("attachment")}</span>
           </div>
         )}
         {m.type === "TEMPLATE" && <div className="mb-1 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{t("template")}</div>}
@@ -93,7 +93,7 @@ export function MessageBubble({ m, quoted, onReply }: { m: MessageItem; quoted?:
             {t("openMap")}
           </a>
         )}
-        {m.body && <p className="whitespace-pre-wrap break-words">{m.body}</p>}
+        {m.body && <p dir="auto" className="whitespace-pre-wrap break-words">{m.body}</p>}
         {!outbound && m.body && (m.type === "TEXT" || m.type === "INTERACTIVE") && <TranslateMessage messageId={m.id} />}
         {m.type === "UNSUPPORTED" && <p className="italic text-muted-foreground">{t("unsupported")}</p>}
         <div className="mt-1 flex items-center justify-end gap-1.5 text-[11px] text-muted-foreground">

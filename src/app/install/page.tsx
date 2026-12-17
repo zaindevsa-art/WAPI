@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Brand } from "@/components/brand";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { isInstalled } from "@/lib/install-state";
 import { DEFAULT_BRANDING } from "@/lib/settings";
 import { InstallWizard } from "./install-wizard";
@@ -11,6 +12,7 @@ export default function InstallPage() {
   if (isInstalled()) redirect("/login");
   return (
     <main className="flex min-h-screen flex-col items-center bg-muted/40 px-4 py-10">
+      <div className="mb-4"><LanguageSwitcher /></div>
       <Brand appName={DEFAULT_BRANDING.appName} className="mb-8 text-lg" />
       <div className="w-full max-w-xl">
         <InstallWizard />

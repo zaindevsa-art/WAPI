@@ -195,7 +195,7 @@ export function CheckoutDialog({ target, currency, gateways, onClose, onPaid }: 
                 role="radio"
                 aria-checked={gateway === g}
                 onClick={() => setGateway(g)}
-                className={cn("rounded-lg border p-3 text-left text-sm", gateway === g ? "border-primary bg-primary/5" : "hover:bg-muted")}
+                className={cn("rounded-lg border p-3 text-start text-sm", gateway === g ? "border-primary bg-primary/5" : "hover:bg-muted")}
               >
                 <div className="font-medium">{t(`gateway.${g}.title`)}</div>
                 <div className="text-xs text-muted-foreground">{t(`gateway.${g}.text`)}</div>

@@ -173,7 +173,7 @@ function NewFlowDialog({ onClose }: { onClose: () => void }) {
                 role="radio"
                 aria-checked={starter === s}
                 onClick={() => setStarter(s)}
-                className={cn("rounded-lg border p-3 text-left", starter === s ? "border-primary bg-primary/5" : "hover:bg-muted")}
+                className={cn("rounded-lg border p-3 text-start", starter === s ? "border-primary bg-primary/5" : "hover:bg-muted")}
               >
                 <div className="text-sm font-medium">{t(`starter.${s}.title`)}</div>
                 <div className="text-xs text-muted-foreground">{t(`starter.${s}.text`)}</div>

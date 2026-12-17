@@ -265,7 +265,7 @@ function WebhookCard({ w, onToggle, onEdit, onDelete, onTest, onRotate }: { w: W
       <div className="flex flex-wrap items-center gap-3 p-3">
         <Switch checked={w.isActive} onCheckedChange={onToggle} aria-label={t("enabled")} />
         <div className="min-w-0 flex-1 basis-56">
-          <button type="button" onClick={onEdit} className="block max-w-full truncate text-left font-mono text-sm hover:underline">
+          <button type="button" onClick={onEdit} className="block max-w-full truncate text-start font-mono text-sm hover:underline">
             {w.url}
           </button>
           <div className="text-xs text-muted-foreground">

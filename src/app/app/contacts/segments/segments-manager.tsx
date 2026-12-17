@@ -90,7 +90,7 @@ export function SegmentsManager({ fields, tags, members, canManage }: { fields: 
     <div className="grid max-w-4xl gap-6">
       <div className="flex flex-wrap items-center gap-3">
         <Link href="/app/contacts" className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={t("back")}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:rotate-180" />
         </Link>
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>

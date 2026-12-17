@@ -143,7 +143,7 @@ export function ContactProfile({
     <div className="grid gap-6">
       <div className="flex flex-wrap items-start gap-4">
         <Link href="/app/contacts" className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={t("backToContacts")}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:rotate-180" />
         </Link>
         <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold text-primary">{initials(c.name)}</div>
         <div className="min-w-0 flex-1 basis-48">

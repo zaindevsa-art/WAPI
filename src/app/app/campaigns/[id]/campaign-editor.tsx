@@ -214,7 +214,7 @@ export function CampaignEditor({
     <div className="grid gap-6">
       <div className="flex flex-wrap items-center gap-3">
         <Link href="/app/campaigns" className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={t("back")}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:rotate-180" />
         </Link>
         <div className="min-w-0 flex-1 basis-48">
           <h1 className="truncate text-2xl font-semibold tracking-tight">{name || t("untitled")}</h1>

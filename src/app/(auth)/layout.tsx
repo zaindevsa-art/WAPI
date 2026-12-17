@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Brand } from "@/components/brand";
 import { getBranding } from "@/lib/settings";
 
@@ -6,6 +7,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   const brand = await getBranding();
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-muted/40 px-4 py-10">
+      <div className="mb-4"><LanguageSwitcher /></div>
       <Link href="/" className="mb-8">
         <Brand appName={brand.appName} logoUrl={brand.logoUrl} className="text-lg" />
       </Link>

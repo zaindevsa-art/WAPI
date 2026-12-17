@@ -65,7 +65,7 @@ export function ContactPicker({ value, onChange, disabled }: { value: PickedCont
             <li key={c.id} role="option" aria-selected={false}>
               <button
                 type="button"
-                className="w-full rounded-sm px-2 py-1.5 text-left text-sm hover:bg-muted"
+                className="w-full rounded-sm px-2 py-1.5 text-start text-sm hover:bg-muted"
                 onClick={() => {
                   onChange({ id: c.id, name: c.name, phone: c.phone });
                   setQuery("");

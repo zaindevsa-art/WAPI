@@ -36,7 +36,7 @@ export default async function AdminWorkspacePage({ params }: PageProps<"/admin/w
     <div className="grid gap-6">
       <div>
         <Link href="/admin/workspaces" className="mb-2 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="size-4 rtl:rotate-180" />
           {t("back")}
         </Link>
         <div className="flex flex-wrap items-center gap-2">

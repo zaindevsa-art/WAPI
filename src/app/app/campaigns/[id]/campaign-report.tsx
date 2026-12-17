@@ -114,7 +114,7 @@ export function CampaignReport({ campaign: c, ctx, onChanged }: { campaign: Camp
     <div className="grid gap-6">
       <div className="flex flex-wrap items-start gap-3">
         <Link href="/app/campaigns" className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={t("back")}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:rotate-180" />
         </Link>
         <div className="min-w-0 flex-1 basis-56">
           <div className="flex flex-wrap items-center gap-2">
@@ -202,7 +202,7 @@ export function CampaignReport({ campaign: c, ctx, onChanged }: { campaign: Camp
             type="button"
             onClick={() => setFilter(card.key)}
             aria-pressed={filter === card.key}
-            className={cn("rounded-xl border bg-card p-3 text-left transition-colors hover:bg-muted/50", filter === card.key && "border-primary ring-1 ring-primary")}
+            className={cn("rounded-xl border bg-card p-3 text-start transition-colors hover:bg-muted/50", filter === card.key && "border-primary ring-1 ring-primary")}
           >
             <div className="text-xs text-muted-foreground">{card.label}</div>
             <div className="text-2xl font-semibold tabular-nums">{card.value.toLocaleString()}</div>

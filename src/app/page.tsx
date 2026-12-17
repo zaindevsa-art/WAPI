@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { getTranslations } from "next-intl/server";
 import { Bot, Check, Inbox, Megaphone, Sparkles, Users } from "lucide-react";
 import { Brand } from "@/components/brand";
@@ -22,9 +23,10 @@ export default async function HomePage() {
   ];
   return (
     <div className="min-h-screen bg-background">
-      <header className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+      <header className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-3 px-4 py-2 sm:flex-nowrap sm:gap-4 sm:px-6">
         <Brand appName={brand.appName} logoUrl={brand.logoUrl} className="min-w-0" />
-        <nav className="ms-auto flex items-center gap-2">
+        <nav className="ms-auto flex flex-wrap items-center justify-end gap-2">
+          <LanguageSwitcher />
           <Link href="/login" className={buttonVariants({ variant: "ghost" })}>
             {t("signIn")}
           </Link>

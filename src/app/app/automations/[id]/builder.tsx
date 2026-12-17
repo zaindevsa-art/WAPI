@@ -333,11 +333,11 @@ function BuilderInner({
     <div className="flex h-full flex-col">
       <header className="flex flex-wrap items-center gap-2 border-b bg-background px-3 py-2">
         <Link href="/app/automations" className={buttonVariants({ variant: "ghost", size: "icon-sm" })} aria-label={t("back")}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:rotate-180" />
         </Link>
         <div className="min-w-0 flex-1 basis-40">
           <div className="truncate font-semibold">{flow.name}</div>
-          <button type="button" onClick={() => setSettingsOpen(true)} className="max-w-full truncate text-left text-xs text-muted-foreground hover:text-foreground hover:underline">
+          <button type="button" onClick={() => setSettingsOpen(true)} className="max-w-full truncate text-start text-xs text-muted-foreground hover:text-foreground hover:underline">
             {triggerLabel}
           </button>
         </div>
@@ -403,7 +403,7 @@ function BuilderInner({
                     e.dataTransfer.effectAllowed = "move";
                   }}
                   onClick={() => addStep(type)}
-                  className="flex items-center gap-2 rounded-md border bg-card px-2 py-1.5 text-left text-sm hover:bg-muted"
+                  className="flex items-center gap-2 rounded-md border bg-card px-2 py-1.5 text-start text-sm hover:bg-muted"
                 >
                   <span className="flex size-6 items-center justify-center rounded text-white" style={{ backgroundColor: STEP_META[type].color }}>
                     <Icon className="size-3.5" />

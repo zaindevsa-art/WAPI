@@ -27,7 +27,7 @@ export function ConversationRow({ item, selected, onSelect }: { item: Conversati
       type="button"
       onClick={onSelect}
       aria-current={selected ? "true" : undefined}
-      className={cn("flex w-full gap-3 border-b px-3 py-3 text-left transition-colors hover:bg-muted/60", selected && "bg-primary/5 hover:bg-primary/10")}
+      className={cn("flex w-full gap-3 border-b px-3 py-3 text-start transition-colors hover:bg-muted/60", selected && "bg-primary/5 hover:bg-primary/10")}
     >
       <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary">{initials(item.contact.name)}</span>
       <span className="min-w-0 flex-1">

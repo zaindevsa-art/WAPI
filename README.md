@@ -201,3 +201,10 @@ Bug reports and pull requests are welcome — please open an
 ---
 
 <p align="center">Made by <b>EpiFive</b> — <a href="https://www.epifive.com/?utm_source=github&utm_medium=readme&utm_campaign=whatsapp-crm">www.epifive.com</a> · <a href="https://www.epifive.com/open-source?utm_source=github&utm_medium=readme&utm_campaign=whatsapp-crm">more open-source projects</a></p>
+
+
+### Interface languages
+
+The UI includes English and Arabic. Use the language selector in the header (or on the sign-in/setup pages). The preference is stored in the current browser, and Arabic mirrors the interface from right to left. Existing accounts and data are unchanged. Customer-authored content, saved templates, demo records and integration/API response text are not translated automatically.
+
+When adding an interface string, keep the keys and ICU variable names in `messages/en.json` and `messages/ar.json` in sync. The i18n test checks both catalogs.

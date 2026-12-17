@@ -2044,5 +2044,13 @@
     "nextSmtp": "Set up email (SMTP) in Admin › Settings so verification and invitation emails are delivered.",
     "nextWhatsapp": "Connect a WhatsApp number in Settings › WhatsApp numbers.",
     "signIn": "Go to sign in"
+  },
+  "language": {
+    "label": "Interface language",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "ui": {
+    "close": "Close"
   }
 }

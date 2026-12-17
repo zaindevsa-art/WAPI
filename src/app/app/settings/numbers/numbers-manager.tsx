@@ -224,7 +224,7 @@ export function NumbersManager({ initial, canManage }: { initial: Account[]; can
                 <DialogDescription>{t("addText")}</DialogDescription>
               </DialogHeader>
               <div className="grid gap-3">
-                <button type="button" onClick={() => setAdding("OFFICIAL")} className="rounded-xl border p-4 text-left transition hover:border-primary hover:bg-primary/5">
+                <button type="button" onClick={() => setAdding("OFFICIAL")} className="rounded-xl border p-4 text-start transition hover:border-primary hover:bg-primary/5">
                   <div className="flex items-center gap-2 font-medium">
                     <ShieldCheck className="size-5 text-primary" />
                     {t("official")}
@@ -232,7 +232,7 @@ export function NumbersManager({ initial, canManage }: { initial: Account[]; can
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">{t("officialText")}</p>
                 </button>
-                <button type="button" onClick={() => setAdding("QR")} className="rounded-xl border p-4 text-left transition hover:border-primary hover:bg-primary/5">
+                <button type="button" onClick={() => setAdding("QR")} className="rounded-xl border p-4 text-start transition hover:border-primary hover:bg-primary/5">
                   <div className="flex items-center gap-2 font-medium">
                     <QrCode className="size-5 text-primary" />
                     {t("qr")}

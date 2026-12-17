@@ -111,7 +111,7 @@ export function TemplateBuilder({
     <form onSubmit={submit} className="grid gap-6">
       <div className="flex items-center gap-3">
         <Link href={`/app/templates?account=${accountId}`} className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={t("back")}>
-          <ArrowLeft />
+          <ArrowLeft className="rtl:rotate-180" />
         </Link>
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">{t("new")}</h1>

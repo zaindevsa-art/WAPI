@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Brand } from "@/components/brand";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireUser } from "@/lib/auth/session";
 import { getBranding } from "@/lib/settings";
@@ -18,6 +19,7 @@ export default async function OnboardingPage({ searchParams }: PageProps<"/onboa
   const [t, brand] = await Promise.all([getTranslations("onboarding"), getBranding()]);
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-muted/40 px-4 py-10">
+      <div className="mb-4"><LanguageSwitcher /></div>
       <Brand appName={brand.appName} logoUrl={brand.logoUrl} className="mb-8 text-lg" />
       <Card className="w-full max-w-md">
         <CardHeader>
